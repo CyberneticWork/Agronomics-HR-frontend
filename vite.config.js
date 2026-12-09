@@ -50,6 +50,10 @@ export default defineConfig({
       },
     },
   },
+  test: {
+    environment: "jsdom",
+    include: ["src/**/*.test.{js,jsx}"],
+  },
   resolve: {
     alias: {
       "@components": path.resolve(__dirname, "./src/components"),

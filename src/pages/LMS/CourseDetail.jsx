@@ -17,6 +17,7 @@ import LMSService from "../../services/LMSService";
 import { useAuth } from "../../contexts/AuthContext";
 import CertificateModal from "../../components/CertificateModal";
 import Swal from "sweetalert2";
+import { openSafeUrl } from "../../utils/safeUrl";
 
 const CourseDetail = ({ courseId, onBack, onTakeExam }) => {
   const [course, setCourse] = useState(null);
@@ -446,9 +447,7 @@ const CourseDetail = ({ courseId, onBack, onTakeExam }) => {
                         </div>
                       </div>
                       <button
-                        onClick={() =>
-                          window.open(currentModule.path, "_blank")
-                        }
+                        onClick={() => openSafeUrl(currentModule.path)}
                         className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 flex items-center text-sm"
                       >
                         <Download className="h-4 w-4 mr-2" />
@@ -529,8 +528,7 @@ const CourseDetail = ({ courseId, onBack, onTakeExam }) => {
                 </div>
                 <button
                   onClick={() => {
-                    // Opens the file in a new tab for viewing
-                    window.open(attachment.url, "_blank");
+                    openSafeUrl(attachment.url);
                   }}
                   className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-3 py-2 rounded-lg font-medium transition-all duration-200 flex items-center justify-center text-sm"
                 >

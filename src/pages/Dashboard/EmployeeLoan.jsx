@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { createLoan, fetchEmployeeNameByNo } from "@services/LoanService";
 import Swal from "sweetalert2";
 import DatePickerInput from "../../../src/components/DatePickerInput";
+import { devLog } from "../../utils/devLog";
 
 const EmployeeLoan = () => {
   const [loanId, setLoanId] = useState("");
@@ -142,7 +143,7 @@ const EmployeeLoan = () => {
           : "split",
       };
 
-      console.log("Sending Payload:", payload); // Debug කරලා බලන්න console එකේ පේනවා මොනවද යන්නේ කියලා
+      devLog("Sending Payload:", payload);
 
       await createLoan(payload);
 

@@ -1,6 +1,9 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Send, Bot, User, Mic, MicOff } from "lucide-react";
 
+const CHATBOT_URL =
+  import.meta.env.VITE_CHATBOT_URL || "http://localhost:8001/api/chat";
+
 const Chatbot = () => {
   const [messages, setMessages] = useState([
     {
@@ -67,7 +70,7 @@ const Chatbot = () => {
     setIsLoading(true);
 
     try {
-      const response = await fetch("http://localhost:8001/api/chat", {
+      const response = await fetch(CHATBOT_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ query: messageText }),

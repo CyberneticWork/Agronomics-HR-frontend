@@ -1,8 +1,10 @@
 const TOKEN_KEY = "token";
+const CYBERNETIC_TOKEN_KEY = "cybernetic_admin_token";
 
 /** Browser keys that hold a signed-in user's data and must not survive logout. */
 const SESSION_KEYS = [
   TOKEN_KEY,
+  CYBERNETIC_TOKEN_KEY,
   "user",
   "employeeFormData",
   "editEmployeeId",
@@ -11,7 +13,7 @@ const SESSION_KEYS = [
   "multiStepFormModalOpen",
   "processedSalaryData",
 ];
-const SESSION_STORAGE_KEYS = ["hr_work_mode"];
+const SESSION_STORAGE_KEYS = ["hr_work_mode", CYBERNETIC_TOKEN_KEY];
 
 export const SESSION_EXPIRED_EVENT = "auth:session-expired";
 

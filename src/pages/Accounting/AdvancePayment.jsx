@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { devLog } from '../../utils/devLog';
 import { 
   getAdvancePayments, 
   addAdvancePayment, 
@@ -87,7 +88,7 @@ const AdvancePayment = () => {
 
     if (editingPayment) {
       // Update existing advance payment logic would go here
-      console.log('Update advance payment:', paymentData);
+      devLog('Update advance payment:', paymentData);
     } else {
       addAdvancePayment(paymentData);
     }
