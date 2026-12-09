@@ -1,4 +1,5 @@
 import axios from "@utils/axios";
+import { devLog } from "../utils/devLog";
 import { uploadToFirebase } from "./firebaseStorage";
 
 async function appendEmployeeMedia(formData, submissionData) {
@@ -132,7 +133,7 @@ const employeeService = {
         }
       );
 
-      console.log("Update response:", JSON.stringify(response.data, null, 2));
+      devLog("Update response:", JSON.stringify(response.data, null, 2));
       return response.data;
     } catch (error) {
       console.error("Update error:", error);

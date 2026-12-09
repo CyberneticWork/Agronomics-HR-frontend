@@ -1,4 +1,5 @@
 import axios from "@utils/axios";
+import { devLog } from "../utils/devLog";
 import {
   companiesForCurrentUrl,
   companyListQueryParams,
@@ -252,7 +253,7 @@ export const employeesBySubDepartment = async (id) => {
 export const addTimeCard = async (data) => {
   try {
     const response = await axios.post("/time-cards", data);
-    console.log("Time card added successfully:", response.data);
+    devLog("Time card added successfully:", response.data);
     return response.data;
   } catch (error) {
     throw error;

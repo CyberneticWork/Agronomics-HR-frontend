@@ -14,6 +14,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import LMSService from "../../services/LMSService";
+import { devLog } from "../../utils/devLog";
 import { useAuth } from "../../contexts/AuthContext";
 import CertificateModal from "../../components/CertificateModal";
 import { Link } from "react-router-dom";
@@ -223,8 +224,8 @@ const LMSDashboard = ({
     try {
       setEnrollingCourseId(courseId);
       console.log("Attempting to enroll in course:", courseId);
-      console.log("Current user:", user);
-      console.log("User ID:", user?.id);
+      devLog("Current user:", user);
+      devLog("User ID:", user?.id);
 
       // For now, let's try with a simple test - send user_id in the request body
       const response = await LMSService.enrollInCourse(courseId, user?.id);

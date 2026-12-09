@@ -6,6 +6,7 @@ import * as XLSX from 'xlsx';
 import DatePickerInput from '@components/DatePickerInput';
 import HikvisionDevicePanel from '@components/HikvisionDevicePanel';
 import ZktecoDevicePanel from '@components/ZktecoDevicePanel';
+import { devLog } from '../../utils/devLog';
 import hikvisionService from '@services/hikvisionService';
 import useAcl from '../../hooks/useAcl';
 
@@ -504,7 +505,7 @@ const TimeCard = ({ employeeProfile }) => {
 
   // Handle edit open
   const handleEdit = (record, index) => {
-    console.log('Editing record:', record); // Debug log
+    devLog('Editing record:', record); // Debug log
 
     setEditRecord({ ...record, index });
 
@@ -597,7 +598,7 @@ const TimeCard = ({ employeeProfile }) => {
         reason: (reasonPrompt.value || 'Time card adjusted from Time Card screen').trim(),
       };
 
-      console.log('Saving payload:', payload); // Debug log
+      devLog('Saving payload:', payload); // Debug log
 
       await timeCardService.updateTimeCard(editRecord.id, payload);
 
@@ -2399,7 +2400,7 @@ const TimeCard = () => {
 
   // Handle edit open
   const handleEdit = (record, index) => {
-    console.log('Editing record:', record); // Debug log
+    devLog('Editing record:', record); // Debug log
     
     setEditRecord({ ...record, index });
     

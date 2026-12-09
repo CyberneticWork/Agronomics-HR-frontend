@@ -1,3 +1,5 @@
+import { expireSession } from "./TokenService";
+
 let user = null;
 
 const WORK_MODE_KEY = "hr_work_mode";
@@ -15,8 +17,14 @@ export function getUser() {
   if (user) return user;
   const stored = localStorage.getItem("user");
   if (stored) {
-    user = JSON.parse(stored);
-    return user;
+    try {
+      user = JSON.parse(stored);
+      return user;
+    } catch {
+      expireSession("corrupt");
+      user = null;
+      return null;
+    }
   }
   return null;
 }

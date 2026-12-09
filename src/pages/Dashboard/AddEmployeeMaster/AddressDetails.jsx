@@ -61,16 +61,6 @@ const AddressDetails = ({ onNext, onPrevious, activeCategory }) => {
   const { formData, updateFormData, errors, clearFieldError } =
     useEmployeeForm();
 
-  // Generate strong password
-  const generatePassword = () => {
-    const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+';
-    let password = '';
-    for (let i = 0; i < 12; i++) {
-      password += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-    return password;
-  };
-
   // Auto-generate password when email is entered (removed - using NIC as password)
   useEffect(() => {
     if (formData.address.email && !formData.address.password) {

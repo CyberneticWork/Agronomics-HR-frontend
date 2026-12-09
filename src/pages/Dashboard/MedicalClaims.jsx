@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { HeartPulse, Check, X, RefreshCw, Paperclip } from "lucide-react";
 import { mediaUrl } from "../../utils/mediaUrl";
+import { isSafeNavigationUrl, openSafeUrl } from "../../utils/safeUrl";
 import {
   listMedicalClaims,
   medicalClaimBill,
@@ -58,13 +59,13 @@ export default function MedicalClaims() {
 
   const openBill = async (row) => {
     const direct = mediaUrl(row.bill_path);
-    if (/^https?:\/\//i.test(String(row.bill_path || ""))) {
-      window.open(direct, "_blank");
+    if (/^https?:\/\//i.test(String(row.bill_path || "")) && isSafeNavigationUrl(direct)) {
+      openSafeUrl(direct);
       return;
     }
     try {
       const data = await medicalClaimBill(row.id);
-      if (data.url) window.open(data.url, "_blank");
+      if (data.url) openSafeUrl(data.url);
     } catch {
       setMsg("Bill file not found");
     }

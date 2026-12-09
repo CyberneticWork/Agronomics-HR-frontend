@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { devLog } from "../../utils/devLog";
 import axios from "@utils/axios";
 import timeCardService from "@services/timeCardService";
 import { getProcessedSalaries } from "@services/SalaryProcessService";
@@ -626,7 +627,7 @@ const AttendanceView = ({ employees }) => {
     try {
       const data = await timeCardService.searchEmployeeTimeCards(selectedEmp);
       const arr = Array.isArray(data) ? data : [];
-      console.log("All records from API:", arr.length, arr.slice(0,3));
+      devLog("All records from API:", arr.length, arr.slice(0,3));
       // filter by date range
       const filtered = arr.filter((r) => {
         const d = r.date || r.actual_date;

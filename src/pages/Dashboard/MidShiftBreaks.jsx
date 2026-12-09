@@ -4,6 +4,7 @@ import axios from "@utils/axios";
 import { fetchCompanies } from "@services/ApiDataService";
 import Swal from "sweetalert2";
 import DatePickerInput from "@components/DatePickerInput";
+import { devLog } from "../../utils/devLog";
 
 const MidShiftBreaks = () => {
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
@@ -42,8 +43,8 @@ const MidShiftBreaks = () => {
         params: { date, company_id: companyId, search }
       });
 
-      console.log("--- Backend Response ---", res);
-      console.log("--- Movements Data Array ---", res.data.data);
+      devLog("--- Backend Response ---", res);
+      devLog("--- Movements Data Array ---", res.data.data);
 
       setMovements(res.data.data);
 
@@ -61,7 +62,7 @@ const MidShiftBreaks = () => {
   };
 
   useEffect(() => {
-    console.log("--- State Movements ---", movements);
+    devLog("--- State Movements ---", movements);
   }, [movements]);
 
   const handleAction = async (outId, actionStatus) => {

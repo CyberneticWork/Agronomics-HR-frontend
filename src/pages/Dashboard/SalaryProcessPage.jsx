@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+import { devLog } from "../../utils/devLog";
 import axios from "@utils/axios";
 import { isAdvanceDeduction } from "@utils/salaryAdvance";
 import BonusService from "../../components/BonusService";
@@ -3838,10 +3839,10 @@ const SalaryProcessPage = () => {
       setDisplayedData(rows);
       setFilteredData(rows);
 
-      console.log("salary rows", rows);
-      console.log("first employee bonuses", rows[0]?.bonuses);
-      console.log("first employee allowances", rows[0]?.allowances);
-      console.log("first employee breakdown", rows[0]?.salary_breakdown);
+      devLog("salary rows", rows);
+      devLog("first employee bonuses", rows[0]?.bonuses);
+      devLog("first employee allowances", rows[0]?.allowances);
+      devLog("first employee breakdown", rows[0]?.salary_breakdown);
 
       return rows;
     } catch (error) {
@@ -4853,7 +4854,7 @@ const SalaryProcessPage = () => {
 
 
 
-              console.log("CARD EMPLOYEE", {
+              devLog("CARD EMPLOYEE", {
   id: employee.id,
   emp_no: employee.emp_no,
   full_name: employee.full_name,

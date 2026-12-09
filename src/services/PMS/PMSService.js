@@ -1,4 +1,5 @@
 import axios from "@utils/axios";
+import { devLog } from "../../utils/devLog";
 import { companyListQueryParams, ensureBrandedCompany } from "../../utils/tenantCompanies";
 
 class PMSService {
@@ -390,9 +391,9 @@ class PMSService {
   // NEW: Performance Reviews from database
   async getPerformanceReviewsFromDB(filters = {}) {
     try {
-      console.log('Making performance reviews request with filters:', filters);
+      devLog('Making performance reviews request with filters:', filters);
       const response = await axios.get('/pms/performance-reviews', { params: filters });
-      console.log('Performance reviews response:', response.data);
+      devLog('Performance reviews response:', response.data);
       return response.data; // { data:[], meta:{} }
     } catch (error) {
       console.error("Error fetching performance reviews from database:", error);
@@ -470,7 +471,7 @@ class PMSService {
   // NEW: Update Performance Review
   async updatePerformanceReview(assignmentId, reviewData) {
     try {
-      console.log('PMSService sending data:', reviewData); // Debug log
+      devLog('PMSService sending data:', reviewData); // Debug log
     
       const response = await axios.put(`/pms/performance-reviews/${assignmentId}`, reviewData);
       return response.data;

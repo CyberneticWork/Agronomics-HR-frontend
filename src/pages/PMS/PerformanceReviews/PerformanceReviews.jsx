@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { devLog } from '../../../utils/devLog';
 import { toast } from 'react-toastify';
 import { 
   Calendar, 
@@ -143,7 +144,7 @@ const ProgressReviewModal = ({ isOpen, onClose, review, onSave }) => {
       setIsLoadingTask(true);
       try {
         const details = await PMSService.getPerformanceReviewDetails(review.id);
-        console.log('Fetched task details:', details);
+        devLog('Fetched task details:', details);
         setTaskDetails(details);
         
         // Check if this is a performance appraisal task
@@ -2206,11 +2207,11 @@ const handleSaveProgressReview = async (updatedReview) => {
             payload.appraisal_rating = updatedReview.appraisal_rating;
         }
         
-        console.log('Sending payload to backend:', payload); // Debug log
+        devLog('Sending payload to backend:', payload); // Debug log
         
         // Call backend (see PMSService.updatePerformanceReview)
         const response = await PMSService.updatePerformanceReview(updatedReview.id, payload);
-        console.log('Backend response:', response); // Debug log
+        devLog('Backend response:', response); // Debug log
         
         toast.success('Review updated successfully');
         setNeedsRefresh(true);
