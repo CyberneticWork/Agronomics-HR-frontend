@@ -1,4 +1,4 @@
-import { clearSession } from "./TokenService";
+import { expireSession } from "./TokenService";
 
 let user = null;
 
@@ -21,7 +21,7 @@ export function getUser() {
       user = JSON.parse(stored);
       return user;
     } catch {
-      clearSession();
+      expireSession("corrupt");
       user = null;
       return null;
     }
