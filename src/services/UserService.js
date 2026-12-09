@@ -1,3 +1,5 @@
+import { clearSession } from "./TokenService";
+
 let user = null;
 
 const WORK_MODE_KEY = "hr_work_mode";
@@ -19,7 +21,7 @@ export function getUser() {
       user = JSON.parse(stored);
       return user;
     } catch {
-      localStorage.removeItem("user");
+      clearSession();
       user = null;
       return null;
     }

@@ -7,6 +7,8 @@ describe("isSafeNavigationUrl", () => {
     expect(isSafeNavigationUrl("http://127.0.0.1:8000/storage/a.pdf")).toBe(true);
     expect(isSafeNavigationUrl("blob:http://localhost/8b3c")).toBe(true);
     expect(isSafeNavigationUrl("/storage/a.pdf")).toBe(true);
+    expect(isSafeNavigationUrl("https://example.com/storage/my file.pdf")).toBe(true);
+    expect(isSafeNavigationUrl("/storage/my file.pdf")).toBe(true);
   });
 
   it("rejects javascript and data URLs", () => {
@@ -37,5 +39,12 @@ describe("openSafeUrl", () => {
       "noopener,noreferrer"
     );
     expect(opened.opener).toBeNull();
+
+    expect(openSafeUrl("https://example.com/storage/my file.pdf")).toBe(true);
+    expect(open).toHaveBeenCalledWith(
+      "https://example.com/storage/my%20file.pdf",
+      "_blank",
+      "noopener,noreferrer"
+    );
   });
 });
