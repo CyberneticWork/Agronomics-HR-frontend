@@ -15,8 +15,14 @@ export function getUser() {
   if (user) return user;
   const stored = localStorage.getItem("user");
   if (stored) {
-    user = JSON.parse(stored);
-    return user;
+    try {
+      user = JSON.parse(stored);
+      return user;
+    } catch {
+      localStorage.removeItem("user");
+      user = null;
+      return null;
+    }
   }
   return null;
 }

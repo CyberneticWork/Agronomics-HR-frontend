@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { devLog } from '../../utils/devLog';
 import { Plus, X, Edit, Trash2, Calendar, CreditCard, User, FileText, DollarSign } from 'lucide-react';
 import { 
   getPayments, 
@@ -81,7 +82,7 @@ const Payment = () => {
 
     if (editingPayment) {
       // Update existing payment logic would go here
-      console.log('Update payment:', paymentData);
+      devLog('Update payment:', paymentData);
     } else {
       addPayment(paymentData);
     }

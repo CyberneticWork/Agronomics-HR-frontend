@@ -26,6 +26,7 @@ import {
 import { fetchLeaveCalendar } from "../../services/LeaveCalendar";
 import DatePickerInput from "@components/DatePickerInput";
 import { getCoveringColleagues } from "../../services/EmployeePortalService";
+import { devLog } from "../../utils/devLog";
 
 const LeaveMaster = ({ employeeProfile }) => {
   // State for form fields
@@ -527,8 +528,8 @@ const LeaveMaster = ({ employeeProfile }) => {
       // මෙතන තමයි වෙනස! දෙවෙනි එකට null දීලා, තුන්වෙනි එකට targetDate එක යවන්න.
       const eligibilityData = await getLeaveEligibility(empNumber, null, targetDate);
 
-      console.log(eligibilityData);
-      console.log("empNumber sent:", empNumber, "date sent:", targetDate);
+      devLog(eligibilityData);
+      devLog("empNumber sent:", empNumber, "date sent:", targetDate);
 
       if (eligibilityData && eligibilityData.eligible_leaves && Array.isArray(eligibilityData.eligible_leaves)) {
         const formattedUsage = eligibilityData.eligible_leaves.map(

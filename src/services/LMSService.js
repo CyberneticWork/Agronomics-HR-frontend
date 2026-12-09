@@ -1,4 +1,5 @@
 import axios from "../utils/axios";
+import { devLog } from "../utils/devLog";
 import config from "../config";
 
 // Helper to convert snake_case API response to camelCase used in UI
@@ -231,7 +232,7 @@ const LMSService = {
       const response = await axios.get("/user/progress");
       const data = response.data;
 
-      console.log("User progress API response:", data);
+      devLog("User progress API response:", data);
 
       // Update cache with API data
       this._userProgress = {

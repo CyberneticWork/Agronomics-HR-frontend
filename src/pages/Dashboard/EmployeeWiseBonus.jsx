@@ -1,4 +1,5 @@
 import employeeService from "@services/EmployeeDataService";
+import { devLog } from "../../utils/devLog";
 import DatePickerInput from "@components/DatePickerInput";
 import { Edit3, Loader2, Plus, Search, Trash2, X } from "lucide-react";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -32,7 +33,7 @@ function EmployeeWiseBonus() {
     }, []);
 
     useEffect(() => {
-        console.log(selectedRecord);
+        devLog(selectedRecord);
     }, [selectedRecord]);
 
     const fetchData = useCallback(async () => {
@@ -64,7 +65,7 @@ function EmployeeWiseBonus() {
     const updateBonusRecord = useCallback(async (id, data, onFinished) => {
         try {
             const res = await EmployeeWiseBonusService.updateOne(id, data);
-            console.log(res);
+            devLog(res);
             setData(prev =>
                 prev.map(rec => rec.id === id ? { ...rec, ...res } : rec)
             );
